@@ -5,962 +5,847 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>БАЛТИЙСКИЙ ШТИЛЬ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-:root{
-  --bg:     #080808;
-  --bg2:    #0f0f0f;
-  --bg3:    #161616;
-  --navy:   #071525;
-  --navy2:  #0d1e30;
-  --navy3:  #122840;
-  --white:  #f0f0f0;
-  --dim:    #6a6a6a;
-  --mid:    #aaaaaa;
-  --border: rgba(240,240,240,.1);
-  --mono:   'IBM Plex Mono', monospace;
-  --sans:   'IBM Plex Sans', sans-serif;
+:root {
+  --black:   #111111;
+  --white:   #ffffff;
+  --card:    #ededed;
+  --mid:     #888888;
+  --dim:     #444444;
+  --line:    #d0d0d0;
+  --bebas:   'Bebas Neue', sans-serif;
+  --serif:   'Cormorant Garamond', serif;
+  --sans:    'Inter', sans-serif;
 }
 
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:var(--mono);overflow-x:hidden;cursor:none}
-
-/* ── SCANLINES OVERLAY ─────────────────────────────────── */
-body::after{
-  content:'';
-  position:fixed;inset:0;
-  pointer-events:none;z-index:9000;
-  background:repeating-linear-gradient(
-    0deg,
-    transparent,transparent 2px,
-    rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px
-  );
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  cursor: crosshair;
 }
 
-/* ── CURSOR ─────────────────────────────────────────────── */
-.cur{
-  position:fixed;width:2px;height:20px;
-  background:var(--white);
-  pointer-events:none;z-index:9999;
-  transform:translate(-50%,-50%);
-  animation:blink .9s step-end infinite;
+/* ── NAV ──────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  transition: border-color .3s;
 }
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+nav.dark {
+  background: var(--black);
+  border-color: #222;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 14px; font-weight: 300; font-style: italic;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--black); text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s;
+}
+nav.dark .nav-logo { color: var(--white); }
+.nav-menu {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-menu a {
+  font-size: 10px; font-weight: 500; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--dim);
+  text-decoration: none; transition: color .15s;
+}
+.nav-menu a:hover { color: var(--black); }
+nav.dark .nav-menu a { color: #777; }
+nav.dark .nav-menu a:hover { color: var(--white); }
+.nav-actions {
+  display: flex; align-items: center; gap: 20px;
+}
+.nav-icon {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim); text-decoration: none; transition: color .15s;
+  font-family: var(--sans);
+}
+.nav-icon:hover { color: var(--black); }
+nav.dark .nav-icon { color: #777; }
+nav.dark .nav-icon:hover { color: var(--white); }
 
-/* ── NAV ─────────────────────────────────────────────────── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:500;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:20px 48px;
-  border-bottom:1px solid transparent;
-  transition:border-color .3s,background .3s;
-  font-family:var(--mono);
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 700px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 40px 60px;
 }
-nav.on{background:rgba(8,8,8,.92);backdrop-filter:blur(12px);border-color:var(--border)}
-.nav-logo{
-  font-size:13px;font-weight:700;letter-spacing:.22em;
-  text-transform:uppercase;text-decoration:none;color:var(--white);
+.hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.05);
+  opacity: .72;
 }
-.nav-logo .bracket{color:var(--dim)}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{
-  font-size:11px;font-weight:400;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--dim);text-decoration:none;
-  transition:color .2s;
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(17,17,17,.65) 0%, rgba(17,17,17,.1) 50%, transparent 100%);
 }
-.nav-links a:hover,.nav-links a:hover::before{color:var(--white)}
-.nav-links a::before{content:'> ';color:var(--bg)}
-.nav-links a:hover::before{color:var(--dim)}
-.nav-right{display:flex;align-items:center;gap:16px}
-.nav-tag{
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--dim);padding:6px 14px;
-  border:1px solid var(--border);
-  text-decoration:none;transition:color .2s,border-color .2s;
+.hero-content {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
 }
-.nav-tag:hover{color:var(--white);border-color:rgba(240,240,240,.35)}
-
-/* ── HERO ────────────────────────────────────────────────── */
-.hero{
-  position:relative;height:100vh;min-height:680px;
-  display:grid;grid-template-columns:1fr 1fr;
-  overflow:hidden;
+.hero-title {
+  font-family: var(--bebas);
+  font-size: clamp(96px, 16vw, 220px);
+  line-height: .88;
+  color: var(--white);
+  letter-spacing: .02em;
 }
-.hero-left{
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:0 48px 72px;
-  border-right:1px solid var(--border);
-  background:var(--bg);
-  position:relative;z-index:1;
+.hero-aside {
+  padding-bottom: 8px;
+  max-width: 260px;
+  text-align: right;
 }
-.hero-right{
-  position:relative;overflow:hidden;
-  background:var(--navy);
+.hero-slogan {
+  font-family: var(--serif);
+  font-size: 15px; font-style: italic; font-weight: 300;
+  color: rgba(255,255,255,.7);
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
-.hero-img{
-  width:100%;height:100%;object-fit:cover;
-  filter:grayscale(100%) contrast(1.1);
-  opacity:.7;
-  display:block;
+.hero-cta {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 1px solid rgba(255,255,255,.5);
+  font-size: 10px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--white);
+  text-decoration: none; transition: background .2s, border-color .2s;
 }
-/* ascii-art overlay on hero img */
-.hero-ascii-over{
-  position:absolute;inset:0;
-  background:
-    repeating-linear-gradient(90deg,rgba(7,21,37,.15) 0px,transparent 1px,transparent 40px),
-    repeating-linear-gradient(0deg,rgba(7,21,37,.15) 0px,transparent 1px,transparent 40px);
-  mix-blend-mode:multiply;
-}
-.hero-coord{
-  position:absolute;top:120px;right:24px;
-  font-size:10px;letter-spacing:.14em;color:rgba(240,240,240,.2);
-  writing-mode:vertical-rl;line-height:2;
-}
-
-.hero-label{
-  font-size:10px;font-weight:400;letter-spacing:.26em;
-  text-transform:uppercase;color:var(--dim);
-  margin-bottom:20px;
-}
-.hero-label::before{content:'[ '}
-.hero-label::after{content:' ]'}
-.hero-h1{
-  font-family:var(--mono);
-  font-size:clamp(44px,7vw,96px);
-  font-weight:700;
-  line-height:.95;
-  letter-spacing:-.01em;
-  color:var(--white);
-  text-transform:uppercase;
-}
-.hero-h1 .navy{color:var(--navy3)}
-/* navy via outline trick on dark bg */
-.hero-h1 .outline{
-  -webkit-text-stroke:1px rgba(240,240,240,.55);
-  color:transparent;
-}
-.hero-sub{
-  margin-top:28px;
-  font-size:12px;font-weight:300;line-height:1.9;
-  color:var(--dim);max-width:360px;
-}
-.hero-cta{
-  margin-top:40px;display:flex;gap:12px;align-items:center;
-}
-.btn{
-  display:inline-block;padding:12px 28px;
-  font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;
-  text-decoration:none;transition:.2s;
-}
-.btn-solid{background:var(--white);color:var(--bg)}
-.btn-solid:hover{background:var(--mid);color:var(--bg)}
-.btn-line{border:1px solid var(--border);color:var(--dim)}
-.btn-line:hover{border-color:rgba(240,240,240,.4);color:var(--white)}
-
-.hero-meta{
-  position:absolute;bottom:72px;right:48px;
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-  text-align:right;line-height:1.8;
+.hero-cta:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.hero-num {
+  position: absolute; left: 40px; top: 88px; z-index: 1;
+  font-size: 10px; letter-spacing: .2em; color: rgba(255,255,255,.3);
+  text-transform: uppercase;
 }
 
-/* hero ascii art deco */
-.hero-deco{
-  position:absolute;top:20px;left:48px;
-  font-size:11px;color:rgba(240,240,240,.06);
-  line-height:1.3;font-weight:400;letter-spacing:.08em;
-  user-select:none;white-space:pre;
+/* ── TICKER ───────────────────────────────────────────────── */
+.ticker {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  background: var(--white);
+}
+.ticker-track {
+  display: flex; white-space: nowrap;
+  animation: tick 20s linear infinite;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: var(--dim);
+}
+.ticker-item { padding: 0 32px; }
+.ticker-sep { color: var(--line); }
+@keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTION LABEL ────────────────────────────────────────── */
+.label {
+  font-size: 9px; font-weight: 500; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--mid);
+}
+.label-serif {
+  font-family: var(--serif); font-style: italic;
+  font-size: 13px; font-weight: 300; letter-spacing: .12em;
+  color: var(--mid);
 }
 
-/* ── TICKER ──────────────────────────────────────────────── */
-.ticker{
-  overflow:hidden;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  padding:12px 0;
-  background:var(--bg2);
+/* ── CLOTHES SECTION ──────────────────────────────────────── */
+.clothes { padding: 80px 40px; }
+.clothes-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
 }
-.ticker-track{
-  display:flex;white-space:nowrap;
-  animation:tick 22s linear infinite;
-  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+.clothes-head-left { display: flex; flex-direction: column; gap: 6px; }
+.sec-title {
+  font-family: var(--bebas);
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: .9; letter-spacing: .02em;
+  color: var(--black);
 }
-.ticker-item{padding:0 28px}
-.ticker-sep{color:rgba(240,240,240,.12)}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.link-sm {
+  font-size: 10px; font-weight: 500; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--dim);
+  text-decoration: none; border-bottom: 1px solid var(--line);
+  padding-bottom: 1px; transition: color .15s, border-color .15s;
+}
+.link-sm:hover { color: var(--black); border-color: var(--black); }
 
-/* ── SECTION UTIL ────────────────────────────────────────── */
-.sec-num{
-  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
-  margin-bottom:16px;
+/* editorial asymmetric grid */
+.clothes-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .7fr .7fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
 }
-.sec-num::before{content:'—— '}
-.sec-h{
-  font-family:var(--mono);font-size:clamp(28px,4vw,52px);
-  font-weight:700;line-height:1.05;text-transform:uppercase;
-  color:var(--white);letter-spacing:-.01em;
-}
-.sec-h .out{-webkit-text-stroke:1px rgba(240,240,240,.35);color:transparent}
+/* big hoodie card spans 2 rows */
+.pcard-big { grid-row: span 2; }
 
-/* ── CATEGORIES ──────────────────────────────────────────── */
-.categories{padding:88px 48px;background:var(--bg2)}
-.cat-top{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  margin-bottom:40px;
+.pcard {
+  background: var(--card);
+  position: relative;
+  overflow: hidden;
 }
-.cat-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1px;
-  background:var(--border);
+.pcard-media {
+  position: relative; overflow: hidden;
 }
-.cat-card{
-  position:relative;overflow:hidden;
-  aspect-ratio:3/4;
-  background:var(--bg);
-  cursor:pointer;
+.pcard-big .pcard-media { aspect-ratio: 3/4; }
+.pcard-sm .pcard-media { aspect-ratio: 4/5; }
+
+.pcard-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .55s cubic-bezier(.25,.46,.45,.94);
+  filter: grayscale(8%);
 }
-.cat-card-img{
-  width:100%;height:100%;object-fit:cover;
-  filter:grayscale(100%) contrast(1.15);
-  opacity:.55;
-  transition:opacity .5s,transform .6s cubic-bezier(.25,.46,.45,.94);
-  display:block;
+.pcard:hover .pcard-media img { transform: scale(1.04); }
+
+.pcard-info {
+  padding: 16px 20px 20px;
+  display: flex; flex-direction: column; gap: 0;
 }
-.cat-card:hover .cat-card-img{opacity:.8;transform:scale(1.04)}
-/* ascii grid overlay */
-.cat-card::before{
-  content:'';
-  position:absolute;inset:0;z-index:1;
-  background:
-    repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0,transparent 1px,transparent 32px),
-    repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0,transparent 1px,transparent 32px);
+.pcard-cat {
+  font-size: 8px; font-weight: 500; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--mid);
+  margin-bottom: 6px;
 }
-.cat-card-bot{
-  position:absolute;bottom:0;left:0;right:0;z-index:2;
-  padding:24px 20px 20px;
-  background:linear-gradient(to top,rgba(8,8,8,.85) 0%,transparent 100%);
+.pcard-name {
+  font-family: var(--bebas);
+  font-size: 22px; letter-spacing: .04em;
+  color: var(--black); margin-bottom: 10px;
+  line-height: 1.05;
 }
-.cat-num{font-size:10px;letter-spacing:.22em;color:rgba(240,240,240,.3);margin-bottom:6px}
-.cat-name{
-  font-size:16px;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--white);line-height:1.2;
+.pcard-bottom {
+  display: flex; align-items: center; justify-content: space-between;
 }
-.cat-arrow{
-  position:absolute;top:16px;right:16px;z-index:2;
-  width:32px;height:32px;border:1px solid rgba(240,240,240,.15);
-  display:flex;align-items:center;justify-content:center;
-  font-size:14px;color:rgba(240,240,240,.3);
-  transition:.2s;
+.pcard-price {
+  font-size: 14px; font-weight: 500; color: var(--black);
 }
-.cat-card:hover .cat-arrow{border-color:rgba(240,240,240,.6);color:var(--white)}
-/* navy accent card */
-.cat-card.navy-card{background:var(--navy)}
-.cat-card.navy-card .cat-card-img{opacity:.45}
+.pcard-fav {
+  width: 28px; height: 28px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; cursor: pointer; transition: .15s;
+  background: transparent; color: var(--dim);
+}
+.pcard-fav:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.pcard-sizes {
+  display: flex; gap: 4px; margin-bottom: 12px;
+}
+.sz {
+  width: 28px; height: 28px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 500; letter-spacing: .06em;
+  color: var(--dim); cursor: pointer; transition: .12s;
+  text-transform: uppercase;
+}
+.sz:hover, .sz.on { background: var(--black); color: var(--white); border-color: var(--black); }
+
+.pcard-quick {
+  position: absolute; bottom: -40px; left: 0; right: 0;
+  padding: 11px;
+  background: var(--black); color: var(--white);
+  font-size: 9px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; text-align: center;
+  transition: bottom .28s cubic-bezier(.25,.46,.45,.94);
+  cursor: pointer;
+}
+.pcard:hover .pcard-quick { bottom: 0; }
+
+/* second row offset effect */
+.pcard-offset { margin-top: 48px; }
 
 /* ── STATEMENT ────────────────────────────────────────────── */
-.statement{
-  padding:0 48px;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  background:var(--navy);
-  overflow:hidden;position:relative;
+.statement {
+  padding: 0 40px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
-.stmt-inner{
-  display:grid;grid-template-columns:1fr 2fr;
-  min-height:440px;
+.stmt-inner {
+  display: flex; align-items: center;
+  min-height: 320px; gap: 80px;
 }
-.stmt-left{
-  border-right:1px solid rgba(240,240,240,.08);
-  padding:64px 48px 64px 0;
-  display:flex;flex-direction:column;justify-content:space-between;
+.stmt-big {
+  font-family: var(--bebas);
+  font-size: clamp(80px, 13vw, 180px);
+  line-height: .88; letter-spacing: .02em;
+  color: var(--black);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.stmt-right{
-  padding:64px 0 64px 48px;
-  display:flex;flex-direction:column;justify-content:center;
+.stmt-text {
+  max-width: 380px;
+  border-left: 1px solid var(--line);
+  padding-left: 40px;
 }
-.stmt-tag{
-  font-size:10px;letter-spacing:.24em;text-transform:uppercase;
-  color:rgba(240,240,240,.25);
+.stmt-quote {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 300; font-style: italic;
+  line-height: 1.5; color: var(--black);
+  margin-bottom: 20px;
 }
-.stmt-ascii{
-  font-size:11px;line-height:1.5;
-  color:rgba(240,240,240,.08);
-  white-space:pre;letter-spacing:.05em;
-  user-select:none;
-}
-.stmt-quote{
-  font-family:var(--mono);
-  font-size:clamp(22px,3.5vw,44px);
-  font-weight:300;font-style:italic;
-  line-height:1.25;color:rgba(240,240,240,.88);
-  letter-spacing:-.01em;
-}
-.stmt-quote strong{font-weight:700;font-style:normal;color:var(--white)}
-.stmt-attr{
-  margin-top:28px;font-size:11px;letter-spacing:.18em;
-  text-transform:uppercase;color:rgba(240,240,240,.25);
+.stmt-sub {
+  font-size: 11px; font-weight: 300; color: var(--mid);
+  letter-spacing: .1em; line-height: 1.8;
 }
 
-/* ── PRODUCTS ─────────────────────────────────────────────── */
-.products{padding:88px 48px;background:var(--bg)}
-.prod-top{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  margin-bottom:40px;
+/* ── COSMETICS ────────────────────────────────────────────── */
+.cosmetics { padding: 80px 40px; background: var(--white); }
+.cosm-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
 }
-.prod-filters{display:flex;gap:1px;background:var(--border)}
-.flt{
-  padding:8px 18px;
-  font-family:var(--mono);font-size:10px;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;
-  background:var(--bg);color:var(--dim);border:none;cursor:pointer;
-  transition:.15s;
+.cosm-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
 }
-.flt.on,.flt:hover{background:var(--bg3);color:var(--white)}
+.ccard {
+  background: var(--card);
+  position: relative; cursor: pointer;
+  overflow: hidden;
+}
+.ccard-media {
+  aspect-ratio: 3/4; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card);
+}
+.ccard-media img {
+  width: 85%; height: 85%; object-fit: contain; display: block;
+  transition: transform .5s ease;
+  filter: grayscale(5%);
+}
+.ccard:hover .ccard-media img { transform: scale(1.06) translateY(-4px); }
 
-.prod-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:1px;background:var(--border);
+/* placeholder tube visual when no image */
+.tube-placeholder {
+  width: 72px; height: 160px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 36px 36px 6px 6px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .5s ease;
 }
-.prod-card{background:var(--bg2);cursor:pointer;position:relative}
-.prod-media{
-  aspect-ratio:2/3;overflow:hidden;position:relative;
+.ccard:hover .tube-placeholder { transform: scale(1.06) translateY(-4px); }
+.tube-placeholder::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+  width: 36px; height: 10px;
+  background: var(--line);
+  border-radius: 0 0 4px 4px;
 }
-.prod-media img,.prod-media video{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:grayscale(100%) contrast(1.1);
-  opacity:.7;
-  transition:opacity .4s,transform .55s cubic-bezier(.25,.46,.45,.94);
-}
-.prod-card:hover .prod-media img,
-.prod-card:hover .prod-media video{opacity:.9;transform:scale(1.04)}
-.prod-badge{
-  position:absolute;top:12px;left:12px;z-index:2;
-  padding:4px 10px;background:var(--white);
-  font-size:9px;font-weight:700;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--bg);
-}
-.prod-badge.navy{background:var(--navy3);color:var(--white)}
-.prod-hover-bar{
-  position:absolute;bottom:-36px;left:0;right:0;
-  padding:10px;
-  background:rgba(8,8,8,.9);
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--mid);text-align:center;
-  transition:bottom .3s;
-}
-.prod-card:hover .prod-hover-bar{bottom:0}
-
-.prod-info{padding:16px}
-.prod-cat{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-.prod-name{font-size:13px;font-weight:400;color:var(--white);margin-bottom:10px;line-height:1.35}
-.prod-price-row{display:flex;align-items:center;gap:10px}
-.prod-price{font-size:14px;font-weight:700;color:var(--white)}
-.prod-price-old{font-size:11px;color:var(--dim);text-decoration:line-through}
-
-/* ── VIDEO ROW ────────────────────────────────────────────── */
-.video-row{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:1px;background:var(--border);
-}
-.vid-cell{
-  position:relative;aspect-ratio:16/9;overflow:hidden;
-  background:var(--navy);
-}
-.vid-cell video,.vid-cell img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:grayscale(100%) contrast(1.05);opacity:.6;
-}
-.vid-over{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:28px;
-  background:linear-gradient(to top,rgba(8,8,8,.75) 0%,transparent 55%);
-}
-.vid-label{
-  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(240,240,240,.5);margin-bottom:6px;
-}
-.vid-title{
-  font-size:20px;font-weight:700;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--white);line-height:1.2;
-}
-.vid-play{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:56px;height:56px;border:1px solid rgba(240,240,240,.3);
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px;color:rgba(240,240,240,.5);
-  transition:.2s;
-}
-.vid-cell:hover .vid-play{border-color:var(--white);color:var(--white)}
-
-/* ── COSM STRIP ───────────────────────────────────────────── */
-.cosm{padding:88px 48px;background:var(--bg3)}
-.cosm-inner{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:1px;background:var(--border);
-}
-.cosm-text{
-  padding:56px;
-  display:flex;flex-direction:column;justify-content:center;
-  background:var(--bg3);
-}
-.cosm-text .sec-h{margin-bottom:24px}
-.cosm-body{
-  font-size:13px;font-weight:300;color:var(--dim);
-  line-height:1.9;margin-bottom:32px;
-}
-.cosm-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:1px;background:var(--border);
-}
-.cosm-tile{
-  aspect-ratio:1;overflow:hidden;background:var(--navy);position:relative;
-}
-.cosm-tile img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:grayscale(100%) contrast(1.1);opacity:.55;
-  transition:.4s;
-}
-.cosm-tile:hover img{opacity:.8}
-.cosm-tile-lbl{
-  position:absolute;bottom:12px;left:12px;right:12px;
-  font-size:9px;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(240,240,240,.35);
+.tube-label-inner {
+  font-family: var(--bebas);
+  font-size: 10px; letter-spacing: .08em;
+  color: var(--dim); text-align: center;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
 }
 
-/* pills */
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px}
-.pill{
-  padding:6px 14px;
-  border:1px solid var(--border);
-  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--dim);font-family:var(--mono);
+.ccard-info { padding: 14px 16px 18px; }
+.ccard-name {
+  font-family: var(--bebas);
+  font-size: 16px; letter-spacing: .04em;
+  color: var(--black); margin-bottom: 6px;
+  line-height: 1.05;
 }
+.ccard-desc {
+  font-size: 10px; font-weight: 300; color: var(--mid);
+  line-height: 1.6; margin-bottom: 10px;
+}
+.ccard-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ccard-price { font-size: 13px; font-weight: 500; color: var(--black); }
+.ccard-add {
+  width: 26px; height: 26px;
+  border: 1px solid var(--line);
+  background: none; cursor: pointer;
+  font-size: 14px; color: var(--dim);
+  display: flex; align-items: center; justify-content: center;
+  transition: .12s;
+}
+.ccard-add:hover { background: var(--black); color: var(--white); border-color: var(--black); }
 
-/* ── ABOUT ────────────────────────────────────────────────── */
-.about{
-  padding:88px 48px;background:var(--bg);
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:80px;align-items:center;
+/* ── BRAND STRIP ──────────────────────────────────────────── */
+.brand-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 40px;
 }
-.about-left{position:relative}
-.about-img-main{
-  width:100%;aspect-ratio:4/5;object-fit:cover;display:block;
-  filter:grayscale(100%) contrast(1.1);opacity:.7;
+.bs-label { font-size: 9px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--mid); }
+.bs-logos {
+  display: flex; align-items: center;
+  gap: 48px; flex-wrap: wrap;
 }
-.about-img-inset{
-  position:absolute;bottom:-28px;right:-28px;
-  width:45%;aspect-ratio:1;object-fit:cover;display:block;
-  filter:grayscale(100%) contrast(1.15);opacity:.6;
-  outline:1px solid var(--border);
+.bs-logo {
+  font-family: var(--serif); font-size: 18px; font-weight: 300; font-style: italic;
+  color: var(--line); letter-spacing: .08em;
+  transition: color .2s; cursor: default;
 }
-/* ascii corner deco */
-.about-corner{
-  position:absolute;top:-1px;left:-1px;
-  font-size:10px;color:rgba(240,240,240,.12);
-  line-height:1.3;white-space:pre;user-select:none;
-}
-.about-right .sec-h{margin-bottom:20px}
-.about-body{
-  font-size:13px;font-weight:300;color:var(--dim);
-  line-height:1.9;margin-bottom:32px;
-}
-.about-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  margin-bottom:32px;
-}
-.stat{
-  padding:24px 16px;
-  border-right:1px solid var(--border);
-}
-.stat:last-child{border-right:none}
-.stat-n{
-  font-size:28px;font-weight:700;color:var(--white);
-  letter-spacing:-.02em;line-height:1;margin-bottom:4px;
-}
-.stat-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.bs-logo:hover { color: var(--mid); }
 
-/* ── CTA ─────────────────────────────────────────────────── */
-.cta{
-  padding:88px 48px;
-  background:var(--navy);
-  text-align:center;position:relative;overflow:hidden;
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer {
+  background: var(--black);
+  padding: 64px 40px 32px;
+  overflow: hidden;
 }
-.cta-ascii{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  font-size:clamp(80px,15vw,200px);
-  font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-  color:rgba(240,240,240,.025);
-  white-space:nowrap;user-select:none;line-height:1;
+.foot-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid #222;
 }
-.cta h2{
-  font-family:var(--mono);
-  font-size:clamp(28px,4.5vw,60px);font-weight:700;
-  text-transform:uppercase;line-height:1.05;
-  color:var(--white);margin-bottom:16px;position:relative;
+.foot-brand-name {
+  font-family: var(--serif);
+  font-size: 13px; font-weight: 300; font-style: italic;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 14px;
 }
-.cta h2 .out{-webkit-text-stroke:1px rgba(240,240,240,.3);color:transparent}
-.cta-sub{
-  font-size:12px;font-weight:300;color:rgba(240,240,240,.4);
-  margin-bottom:40px;letter-spacing:.1em;position:relative;
+.foot-desc {
+  font-size: 12px; font-weight: 300;
+  color: #555; line-height: 1.8; margin-bottom: 24px;
 }
-.cta-form{
-  display:flex;max-width:400px;margin:0 auto;
-  gap:0;border:1px solid rgba(240,240,240,.12);
-  position:relative;
+.foot-soc { display: flex; gap: 10px; }
+.fsoc {
+  width: 34px; height: 34px;
+  border: 1px solid #2a2a2a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; letter-spacing: .06em;
+  color: #555; text-decoration: none;
+  transition: .15s;
 }
-.cta-input{
-  flex:1;padding:14px 16px;
-  background:rgba(240,240,240,.04);
-  border:none;outline:none;
-  font-family:var(--mono);font-size:12px;color:var(--white);
+.fsoc:hover { border-color: #666; color: var(--white); }
+.foot-col h4 {
+  font-size: 9px; font-weight: 500; letter-spacing: .26em;
+  text-transform: uppercase; color: #555;
+  margin-bottom: 20px;
 }
-.cta-input::placeholder{color:rgba(240,240,240,.2)}
-.cta-btn{
-  padding:14px 20px;
-  background:var(--white);color:var(--bg);border:none;cursor:pointer;
-  font-family:var(--mono);font-size:10px;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;transition:.15s;
+.foot-col ul { list-style: none; }
+.foot-col li { margin-bottom: 12px; }
+.foot-col a {
+  font-size: 12px; font-weight: 300;
+  color: #3a3a3a; text-decoration: none;
+  transition: color .15s;
 }
-.cta-btn:hover{background:var(--mid)}
+.foot-col a:hover { color: var(--white); }
 
-/* ── FOOTER ──────────────────────────────────────────────── */
-footer{
-  padding:56px 48px 28px;
-  background:var(--bg);
-  border-top:1px solid var(--border);
+/* GIANT FOOTER LOGO */
+.foot-wordmark {
+  overflow: hidden;
+  margin: 0 -40px;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 24px;
+  line-height: .82;
 }
-.foot-grid{
-  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:40px;margin-bottom:48px;
+.foot-wordmark-text {
+  font-family: var(--bebas);
+  font-size: clamp(64px, 11vw, 160px);
+  letter-spacing: -.01em;
+  color: var(--white);
+  white-space: nowrap;
+  display: block;
+  padding: 0 40px;
+  /* reverse — white text on black, full width */
 }
-.foot-logo{
-  font-size:14px;font-weight:700;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--white);margin-bottom:12px;
+.foot-bottom {
+  padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid #1a1a1a;
+  margin-top: 16px;
 }
-.foot-desc{font-size:11px;color:var(--dim);line-height:1.8;margin-bottom:20px}
-.foot-soc{display:flex;gap:8px}
-.soc{
-  width:32px;height:32px;border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;color:var(--dim);text-decoration:none;transition:.15s;
+.foot-copy { font-size: 10px; color: #333; letter-spacing: .1em; }
+.foot-legal { display: flex; gap: 20px; }
+.foot-legal a {
+  font-size: 10px; color: #333; text-decoration: none;
+  letter-spacing: .08em; transition: color .15s;
 }
-.soc:hover{border-color:rgba(240,240,240,.35);color:var(--white)}
-.foot-col h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:16px}
-.foot-col ul{list-style:none}
-.foot-col ul li{margin-bottom:10px}
-.foot-col ul a{font-size:12px;color:var(--dim);text-decoration:none;transition:.15s}
-.foot-col ul a:hover{color:var(--white)}
-.foot-bot{
-  border-top:1px solid var(--border);padding-top:20px;
-  display:flex;justify-content:space-between;align-items:center;
-}
-.foot-copy{font-size:10px;color:var(--dim);letter-spacing:.1em}
-.foot-legal{display:flex;gap:20px}
-.foot-legal a{font-size:10px;color:var(--dim);text-decoration:none;letter-spacing:.08em;transition:.15s}
-.foot-legal a:hover{color:var(--white)}
+.foot-legal a:hover { color: #777; }
 
-/* ── REVEAL ──────────────────────────────────────────────── */
-.r{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-.r.v{opacity:1;transform:none}
-.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}
+/* ── REVEAL ───────────────────────────────────────────────── */
+.r { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+.r.v { opacity: 1; transform: none; }
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s}
+.d4{transition-delay:.28s} .d5{transition-delay:.35s}
 
-/* ── RESPONSIVE ──────────────────────────────────────────── */
-@media(max-width:1100px){
-  .hero{grid-template-columns:1fr}
-  .hero-right{display:none}
-  .cat-grid{grid-template-columns:1fr 1fr}
-  .prod-grid{grid-template-columns:repeat(2,1fr)}
-  .cosm-inner{grid-template-columns:1fr}
-  .about{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr 1fr}
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media(max-width:1200px){
+  .cosm-grid{grid-template-columns:repeat(3,1fr)}
+  .clothes-grid{grid-template-columns:1fr 1fr}
+  .pcard-big{grid-row:auto}
+  .pcard-offset{margin-top:0}
 }
-@media(max-width:768px){
-  nav{padding:16px 20px}
-  .nav-links{display:none}
-  .hero-left,.categories,.products,.about,.cosm,.cta{padding-left:20px;padding-right:20px}
-  .cat-grid{grid-template-columns:1fr}
-  .prod-grid{grid-template-columns:1fr 1fr}
-  .video-row{grid-template-columns:1fr}
-  .stmt-inner{grid-template-columns:1fr}
-  .stmt-left{display:none}
-  footer{padding:40px 20px 20px}
-  .foot-grid{grid-template-columns:1fr}
-  .foot-bot{flex-direction:column;gap:12px;text-align:center}
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-menu{display:none}
+  .clothes,.cosmetics{padding:60px 20px}
+  .statement{padding:0 20px}
+  .brand-strip{padding:32px 20px;grid-template-columns:1fr}
+  footer{padding:48px 20px 24px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:32px}
+  .foot-wordmark{margin:0 -20px}
+  .foot-wordmark-text{padding:0 20px}
+  .foot-bottom{flex-direction:column;gap:12px;text-align:center}
+  .cosm-grid{grid-template-columns:repeat(2,1fr)}
+  .stmt-inner{flex-direction:column;gap:32px;padding:48px 0}
+  .stmt-big{font-size:clamp(60px,14vw,120px)}
+  .stmt-text{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:24px}
 }
-
-/* ── IMAGE PLACEHOLDER (пока нет реальных фото) ─────────── */
-.img-placeholder{
-  width:100%;height:100%;
-  background:var(--bg3);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  gap:8px;
+@media(max-width:600px){
+  .clothes-grid{grid-template-columns:1fr}
+  .hero-content{flex-direction:column;gap:20px}
+  .hero-aside{text-align:left;max-width:none}
+  .cosm-grid{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr}
 }
-.img-placeholder span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,240,240,.08);text-align:center;padding:0 16px}
 </style>
 </head>
 <body>
 
-<div class="cur" id="cur"></div>
-
 <!-- NAV -->
-<nav id="nav">
-  <a class="nav-logo" href="#"><span class="bracket">[</span>Б.ШТИЛЬ<span class="bracket">]</span></a>
-  <ul class="nav-links">
-    <li><a href="#cat">Коллекции</a></li>
-    <li><a href="#prod">Каталог</a></li>
-    <li><a href="#cosm">Косметика</a></li>
-    <li><a href="#about">О нас</a></li>
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="#">Балтийский Штиль</a>
+  <ul class="nav-menu">
+    <li><a href="#clothes">Каталог</a></li>
+    <li><a href="#clothes">Одежда</a></li>
+    <li><a href="#cosmetics">Косметика</a></li>
+    <li><a href="#about">О бренде</a></li>
+    <li><a href="#">Доставка</a></li>
   </ul>
-  <div class="nav-right">
-    <a class="nav-tag" href="#">КОРЗИНА_0</a>
+  <div class="nav-actions">
+    <a class="nav-icon" href="#">♡ Избранное</a>
+    <a class="nav-icon" href="#">Корзина (0)</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-left">
-    <div class="hero-deco">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</div>
-    <div class="hero-label r">Балтийское побережье — SS 2025</div>
-    <h1 class="hero-h1 r rd1">
-      БАЛ<span class="outline">ТИЙ</span><br>
-      СКИЙ<br>
-      <span class="outline">ШТИ</span>ЛЬ
-    </h1>
-    <p class="hero-sub r rd2">Одежда и косметика.<br>Северный минимализм.<br>Без лишнего.</p>
-    <div class="hero-cta r rd3">
-      <a class="btn btn-solid" href="#prod">КАТАЛОГ</a>
-      <a class="btn btn-line" href="#about">О БРЕНДЕ</a>
+  <video class="hero-video" src="media/hero.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-overlay"></div>
+  <div class="hero-num">SS 2025 — COL. I</div>
+  <div class="hero-content">
+    <h1 class="hero-title">ШТИЛЬ</h1>
+    <div class="hero-aside">
+      <p class="hero-slogan">Одежда севера.<br>Тишина на коже.</p>
+      <a class="hero-cta" href="#clothes">СМОТРЕТЬ КАТАЛОГ</a>
     </div>
-  </div>
-  <div class="hero-right">
-    <!-- ЗАМЕНИ src на реальное фото с сайта балтийскийштиль.рф -->
-    <img class="hero-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Балтийский Штиль" onerror="this.parentNode.innerHTML='<div class=\'img-placeholder\'><span>╔══════════════╗<br>║ ФОТО ГЕРОЯ   ║<br>║ балтийскийштиль.рф ║<br>╚══════════════╝</span></div>'"/>
-    <div class="hero-ascii-over"></div>
-    <div class="hero-coord">59.9311° N / 30.3609° E / BALTIKA</div>
-  </div>
-  <div class="hero-meta">
-    SS_2025<br>
-    COL.01<br>
-    ──────
   </div>
 </section>
 
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-track">
-    <span class="ticker-item">ОДЕЖДА <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">НАТУРАЛЬНАЯ КОСМЕТИКА <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">БАЛТИЙСКАЯ ЭСТЕТИКА <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">НОВЫЕ ПОСТУПЛЕНИЯ <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">ДОСТАВКА ОТ 5 000 ₽ — БЕСПЛАТНО <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">ОДЕЖДА <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">НАТУРАЛЬНАЯ КОСМЕТИКА <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">БАЛТИЙСКАЯ ЭСТЕТИКА <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">НОВЫЕ ПОСТУПЛЕНИЯ <span class="ticker-sep">///</span></span>
-    <span class="ticker-item">ДОСТАВКА ОТ 5 000 ₽ — БЕСПЛАТНО <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">Одежда <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Натуральная косметика <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Cold Sea — Warm People <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Новые поступления <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Доставка по России — бесплатно от 5 000 ₽ <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Одежда <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Натуральная косметика <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Cold Sea — Warm People <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Новые поступления <span class="ticker-sep">/</span></span>
+    <span class="ticker-item">Доставка по России — бесплатно от 5 000 ₽ <span class="ticker-sep">/</span></span>
   </div>
 </div>
 
-<!-- CATEGORIES -->
-<section class="categories" id="cat">
-  <div class="cat-top r">
-    <div>
-      <div class="sec-num">01 — Разделы</div>
-      <h2 class="sec-h">КОЛ<span class="out">ЛЕК</span>ЦИИ</h2>
+<!-- CLOTHES -->
+<section class="clothes" id="clothes">
+  <div class="clothes-head r">
+    <div class="clothes-head-left">
+      <span class="label-serif">Весна — Лето 2025</span>
+      <h2 class="sec-title">ОДЕЖДА</h2>
     </div>
-    <a class="btn btn-line" href="#">ВСЕ РАЗДЕЛЫ →</a>
+    <a class="link-sm" href="#">Все позиции →</a>
   </div>
-  <div class="cat-grid">
-    <div class="cat-card r rd1">
-      <!-- src → реальное фото категории "Верхняя одежда" с балтийскийштиль.рф -->
-      <img class="cat-card-img" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Верхняя одежда"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="img-placeholder" style="position:absolute;inset:0;display:none"><span>░ ВЕРХНЯЯ ОДЕЖДА ░<br>балтийскийштиль.рф</span></div>
-      <div class="cat-card-bot">
-        <div class="cat-num">// 01</div>
-        <div class="cat-name">Верхняя<br>одежда</div>
+
+  <div class="clothes-grid">
+
+    <!-- БОЛЬШАЯ КАРТОЧКА: ЗИП-ХУДИ (фото hoodie-black.jpg) -->
+    <div class="pcard pcard-big r d1">
+      <div class="pcard-media">
+        <!--
+          ФОТО: зип-худи «ШТИЛЬ» чёрное, парень в кепке
+          Положи файл сюда: media/hoodie-black.jpg
+        -->
+        <img src="media/hoodie-black.jpg" alt="Зип-худи Штиль"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:#e0e0e0;aspect-ratio:3/4">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:#bbb;letter-spacing:.1em">ЗИП-ХУДИ</span>
+        </div>
       </div>
-      <div class="cat-arrow">↗</div>
-    </div>
-    <div class="cat-card navy-card r rd2">
-      <!-- src → реальное фото категории "Базовый гардероб" -->
-      <img class="cat-card-img" src="https://images.unsplash.com/photo-1512327428889-b8d2f4b3e56e?w=600&q=80" alt="Базовый гардероб"
-        onerror="this.style.display='none'"/>
-      <div class="img-placeholder" style="position:absolute;inset:0;display:flex"><span>░ БАЗОВЫЙ<br>ГАРДЕРОБ ░</span></div>
-      <div class="cat-card-bot">
-        <div class="cat-num">// 02</div>
-        <div class="cat-name">Базовый<br>гардероб</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Одежда / Худи</div>
+        <div class="pcard-name">ЗИП-ХУДИ «ШТИЛЬ»<br>ЧЁРНОЕ ОВЕРСАЙЗ</div>
+        <div class="pcard-sizes">
+          <div class="sz on">S</div>
+          <div class="sz">M</div>
+          <div class="sz">L</div>
+          <div class="sz">XL</div>
+        </div>
+        <div class="pcard-bottom">
+          <span class="pcard-price">3 500 ₽</span>
+          <button class="pcard-fav">♡</button>
+        </div>
       </div>
-      <div class="cat-arrow">↗</div>
+      <div class="pcard-quick">В КОРЗИНУ</div>
     </div>
-    <div class="cat-card r rd3">
-      <!-- src → реальное фото категории "Косметика" -->
-      <img class="cat-card-img" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80" alt="Косметика"
-        onerror="this.style.display='none'"/>
-      <div class="cat-card-bot">
-        <div class="cat-num">// 03</div>
-        <div class="cat-name">Косметика<br>& уход</div>
+
+    <!-- КАРТОЧКА: БЕЛАЯ ФУТБОЛКА (фото tshirt-white-back.jpg) -->
+    <div class="pcard pcard-sm r d2">
+      <div class="pcard-media">
+        <!--
+          ФОТО: белая футболка «Культурный код», спина, девушка
+          Положи файл сюда: media/tshirt-white-back.jpg
+        -->
+        <img src="media/tshirt-white-back.jpg" alt="Футболка белая"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:#e8e8e8;aspect-ratio:4/5">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:#bbb;letter-spacing:.1em">БЕЛАЯ</span>
+        </div>
       </div>
-      <div class="cat-arrow">↗</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Одежда / Футболки</div>
+        <div class="pcard-name">ФУТБОЛКА «КУЛЬТУРНЫЙ КОД» БЕЛАЯ</div>
+        <div class="pcard-sizes">
+          <div class="sz on">S</div><div class="sz">M</div><div class="sz">L</div><div class="sz">XL</div>
+        </div>
+        <div class="pcard-bottom">
+          <span class="pcard-price">3 000 ₽</span>
+          <button class="pcard-fav">♡</button>
+        </div>
+      </div>
+      <div class="pcard-quick">В КОРЗИНУ</div>
     </div>
+
+    <!-- КАРТОЧКА: ЧЁРНАЯ ФУТБОЛКА (фото tshirt-black-front.jpg) — со смещением -->
+    <div class="pcard pcard-sm pcard-offset r d3">
+      <div class="pcard-media">
+        <!--
+          ФОТО: чёрная футболка «COLD SEA WARM PEOPLE», парень
+          Положи файл сюда: media/tshirt-black-front.jpg
+        -->
+        <img src="media/tshirt-black-front.jpg" alt="Футболка чёрная"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:#d8d8d8;aspect-ratio:4/5">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:#999;letter-spacing:.1em">ЧЁРНАЯ</span>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Одежда / Футболки</div>
+        <div class="pcard-name">ФУТБОЛКА «КУЛЬТУРНЫЙ КОД» ЧЁРНАЯ</div>
+        <div class="pcard-sizes">
+          <div class="sz on">S</div><div class="sz">M</div><div class="sz">L</div><div class="sz">XL</div>
+        </div>
+        <div class="pcard-bottom">
+          <span class="pcard-price">3 000 ₽</span>
+          <button class="pcard-fav">♡</button>
+        </div>
+      </div>
+      <div class="pcard-quick">В КОРЗИНУ</div>
+    </div>
+
   </div>
 </section>
 
 <!-- STATEMENT -->
 <section class="statement">
   <div class="stmt-inner">
-    <div class="stmt-left">
-      <div class="stmt-tag">BALTIYSKIY_SHTIL<br>── EST. 2019 ──</div>
-      <div class="stmt-ascii">┌─────────────┐
-│ B A L T I K A│
-│  ░▒▓█▓▒░   │
-│  NORTH SEA  │
-└─────────────┘</div>
-    </div>
-    <div class="stmt-right r">
+    <div class="stmt-big r">ХОЛОДНОЕ<br>МОРЕ</div>
+    <div class="stmt-text r d2">
       <p class="stmt-quote">
-        «Штиль — это не<br>
-        пустота. Это <strong>точность.</strong><br>
-        Это знание, что<br>
-        лишнее — лишнее.»
+        «Тёплые люди.<br>Северный берег.<br>Одежда без лишнего.»
       </p>
-      <div class="stmt-attr">// Балтийский штиль — SS 2025</div>
+      <p class="stmt-sub">
+        Балтийский Штиль — это бренд про сдержанность и точность.<br>
+        Про материалы, которые говорят сами за себя.<br>
+        Cold Sea. Warm People.
+      </p>
     </div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="products" id="prod">
-  <div class="prod-top r">
+<!-- COSMETICS -->
+<section class="cosmetics" id="cosmetics">
+  <div class="cosm-head r">
     <div>
-      <div class="sec-num">02 — Каталог</div>
-      <h2 class="sec-h">НО<span class="out">ВИН</span>КИ</h2>
+      <span class="label-serif">Натуральный уход</span>
+      <h2 class="sec-title">КОСМЕТИКА</h2>
     </div>
-    <div class="prod-filters">
-      <button class="flt on">ВСЕ</button>
-      <button class="flt">ОДЕЖДА</button>
-      <button class="flt">КОСМЕТИКА</button>
-    </div>
+    <a class="link-sm" href="#">Все средства →</a>
   </div>
-  <div class="prod-grid">
-    <!-- ТОВАР 1 — замени src на реальное фото с сайта -->
-    <div class="prod-card r rd1">
-      <div class="prod-media">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80" alt="Пальто Норд"
-          onerror="this.parentNode.innerHTML='<div class=\'img-placeholder\' style=\'aspect-ratio:2/3\'><span>░ ФОТО ТОВАРА ░</span></div>'"/>
-        <div class="prod-badge">NEW</div>
-        <div class="prod-hover-bar">БЫСТРЫЙ ПРОСМОТР</div>
+
+  <div class="cosm-grid">
+
+    <div class="ccard r d1">
+      <div class="ccard-media">
+        <!-- ФОТО тюбика «Лемонграсс»: media/cream-lemongrass.jpg -->
+        <img src="media/cream-lemongrass.jpg" alt="Лемонграсс"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="tube-placeholder" style="display:none">
+          <span class="tube-label-inner">ЛЕМОНГРАСС</span>
+        </div>
       </div>
-      <div class="prod-info">
-        <div class="prod-cat">// ОДЕЖДА</div>
-        <div class="prod-name">Пальто «Норд»<br>тёмно-синее</div>
-        <div class="prod-price-row">
-          <span class="prod-price">18 900 ₽</span>
-          <span class="prod-price-old">24 000 ₽</span>
+      <div class="ccard-info">
+        <div class="ccard-name">ЛЕМОНГРАСС</div>
+        <div class="ccard-desc">Яркий цитрус<br>с травянистой ноткой</div>
+        <div class="ccard-bottom">
+          <span class="ccard-price">350 ₽</span>
+          <button class="ccard-add">+</button>
         </div>
       </div>
     </div>
-    <!-- ТОВАР 2 -->
-    <div class="prod-card r rd2">
-      <div class="prod-media">
-        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=80" alt="Крем"
-          onerror="this.parentNode.innerHTML='<div class=\'img-placeholder\' style=\'aspect-ratio:2/3\'><span>░ ФОТО ТОВАРА ░</span></div>'"/>
-        <div class="prod-badge navy">HIT</div>
-        <div class="prod-hover-bar">БЫСТРЫЙ ПРОСМОТР</div>
+
+    <div class="ccard r d2">
+      <div class="ccard-media">
+        <!-- ФОТО тюбика «Марципан»: media/cream-marzipan.jpg -->
+        <img src="media/cream-marzipan.jpg" alt="Марципан"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="tube-placeholder" style="display:none">
+          <span class="tube-label-inner">МАРЦИПАН</span>
+        </div>
       </div>
-      <div class="prod-info">
-        <div class="prod-cat">// КОСМЕТИКА</div>
-        <div class="prod-name">Крем «Янтарная роса»</div>
-        <div class="prod-price-row">
-          <span class="prod-price">3 200 ₽</span>
+      <div class="ccard-info">
+        <div class="ccard-name">МАРЦИПАН</div>
+        <div class="ccard-desc">Мягкий миндаль<br>и ваниль</div>
+        <div class="ccard-bottom">
+          <span class="ccard-price">350 ₽</span>
+          <button class="ccard-add">+</button>
         </div>
       </div>
     </div>
-    <!-- ТОВАР 3 -->
-    <div class="prod-card r rd3">
-      <div class="prod-media">
-        <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=500&q=80" alt="Свитер Штиль"
-          onerror="this.parentNode.innerHTML='<div class=\'img-placeholder\' style=\'aspect-ratio:2/3\'><span>░ ФОТО ТОВАРА ░</span></div>'"/>
-        <div class="prod-hover-bar">БЫСТРЫЙ ПРОСМОТР</div>
+
+    <div class="ccard r d3">
+      <div class="ccard-media">
+        <!-- ФОТО тюбика «Янтарный берег»: media/cream-amber.jpg -->
+        <img src="media/cream-amber.jpg" alt="Янтарный берег"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="tube-placeholder" style="display:none">
+          <span class="tube-label-inner">ЯНТАРНЫЙ БЕРЕГ</span>
+        </div>
       </div>
-      <div class="prod-info">
-        <div class="prod-cat">// ОДЕЖДА</div>
-        <div class="prod-name">Свитер «Штиль»<br>меланж</div>
-        <div class="prod-price-row">
-          <span class="prod-price">8 400 ₽</span>
+      <div class="ccard-info">
+        <div class="ccard-name">ЯНТАРНЫЙ БЕРЕГ</div>
+        <div class="ccard-desc">Тёплая смола<br>и морской бриз</div>
+        <div class="ccard-bottom">
+          <span class="ccard-price">350 ₽</span>
+          <button class="ccard-add">+</button>
         </div>
       </div>
     </div>
-    <!-- ТОВАР 4 -->
-    <div class="prod-card r rd3">
-      <div class="prod-media">
-        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&q=80" alt="Набор косметики"
-          onerror="this.parentNode.innerHTML='<div class=\'img-placeholder\' style=\'aspect-ratio:2/3\'><span>░ ФОТО ТОВАРА ░</span></div>'"/>
-        <div class="prod-badge">LTD</div>
-        <div class="prod-hover-bar">БЫСТРЫЙ ПРОСМОТР</div>
+
+    <div class="ccard r d4">
+      <div class="ccard-media">
+        <!-- ФОТО тюбика «Хвойный лес»: media/cream-forest.jpg -->
+        <img src="media/cream-forest.jpg" alt="Хвойный лес"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="tube-placeholder" style="display:none">
+          <span class="tube-label-inner">ХВОЙНЫЙ ЛЕС</span>
+        </div>
       </div>
-      <div class="prod-info">
-        <div class="prod-cat">// КОСМЕТИКА</div>
-        <div class="prod-name">Набор «Морская соль<br>& Водоросли»</div>
-        <div class="prod-price-row">
-          <span class="prod-price">5 600 ₽</span>
-          <span class="prod-price-old">6 800 ₽</span>
+      <div class="ccard-info">
+        <div class="ccard-name">ХВОЙНЫЙ ЛЕС</div>
+        <div class="ccard-desc">Смолистая хвоя<br>и солёный ветер</div>
+        <div class="ccard-bottom">
+          <span class="ccard-price">350 ₽</span>
+          <button class="ccard-add">+</button>
         </div>
       </div>
     </div>
+
+    <div class="ccard r d5">
+      <div class="ccard-media">
+        <!-- ФОТО тюбика «Балтийская роса»: media/cream-dew.jpg -->
+        <img src="media/cream-dew.jpg" alt="Балтийская роса"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="tube-placeholder" style="display:none">
+          <span class="tube-label-inner">БАЛТ. РОСА</span>
+        </div>
+      </div>
+      <div class="ccard-info">
+        <div class="ccard-name">БАЛТИЙСКАЯ РОСА</div>
+        <div class="ccard-desc">Свежесть утра<br>и прибрежных трав</div>
+        <div class="ccard-bottom">
+          <span class="ccard-price">350 ₽</span>
+          <button class="ccard-add">+</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- VIDEO ROW — замени src на реальные видео с сайта -->
-<div class="video-row">
-  <div class="vid-cell r">
-    <!-- src → видео с балтийскийштиль.рф, например /video/lookbook.mp4 -->
-    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80" alt="Лукбук"
-      onerror="this.parentNode.style.background='var(--navy)'"/>
-    <div class="vid-over">
-      <div class="vid-label">// ЛУКБУК SS 2025</div>
-      <div class="vid-title">СМОТРЕТЬ<br>КОЛЛЕКЦИЮ</div>
-    </div>
-    <div class="vid-play">▶</div>
-  </div>
-  <div class="vid-cell r rd2">
-    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=80" alt="Backstage"/>
-    <div class="vid-over">
-      <div class="vid-label">// BACKSTAGE</div>
-      <div class="vid-title">КАК МЫ<br>СОЗДАЁМ</div>
-    </div>
-    <div class="vid-play">▶</div>
+<!-- BRAND STRIP -->
+<div class="brand-strip r">
+  <span class="bs-label">Сертифицировано</span>
+  <div class="bs-logos">
+    <span class="bs-logo">Eco Cert</span>
+    <span class="bs-logo">100% Cotton</span>
+    <span class="bs-logo">Made in Russia</span>
+    <span class="bs-logo">No Parabens</span>
+    <span class="bs-logo">SS 2025</span>
   </div>
 </div>
 
-<!-- COSMETICS -->
-<section class="cosm" id="cosm">
-  <div class="cosm-inner">
-    <div class="cosm-text r">
-      <div class="sec-num">03 — Косметика</div>
-      <h2 class="sec-h">СИ<span class="out">ЛА</span><br>БАЛТИКИ</h2>
-      <p class="cosm-body">Формулы на основе янтаря, балтийских водорослей и морской соли. Без парабенов. Без силиконов. Только то, что работает.</p>
-      <div class="pills">
-        <span class="pill">ЯНТАРЬ</span>
-        <span class="pill">ВОДОРОСЛИ</span>
-        <span class="pill">МОР. СОЛЬ</span>
-        <span class="pill">БЕЗ ПАРАБЕНОВ</span>
-      </div>
-      <a class="btn btn-solid" href="#">СМОТРЕТЬ КОСМЕТИКУ</a>
-    </div>
-    <!-- 4 плитки — замени src на реальные фото косметики -->
-    <div class="cosm-grid">
-      <div class="cosm-tile">
-        <img src="https://images.unsplash.com/photo-1556228720-da5e1b0dcd79?w=400&q=80" alt="Уход за лицом"
-          onerror="this.parentNode.style.background='var(--navy)'"/>
-        <div class="cosm-tile-lbl">// ЛИЦО</div>
-      </div>
-      <div class="cosm-tile">
-        <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=400&q=80" alt="Тело"
-          onerror="this.parentNode.style.background='var(--navy2)'"/>
-        <div class="cosm-tile-lbl">// ТЕЛО</div>
-      </div>
-      <div class="cosm-tile">
-        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&q=80" alt="Волосы"
-          onerror="this.parentNode.style.background='var(--navy3)'"/>
-        <div class="cosm-tile-lbl">// ВОЛОСЫ</div>
-      </div>
-      <div class="cosm-tile">
-        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" alt="Наборы"
-          onerror="this.parentNode.style.background='var(--navy)'"/>
-        <div class="cosm-tile-lbl">// НАБОРЫ</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-left r">
-    <div class="about-corner">┌──────────────────┐
-│                  │
-│                  │
-│                  │</div>
-    <!-- src → главное фото бренда с сайта -->
-    <img class="about-img-main" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" alt="Балтийский Штиль"
-      onerror="this.style.display='none'"/>
-    <!-- src → второе фото -->
-    <img class="about-img-inset" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Детали"
-      onerror="this.style.display='none'"/>
-  </div>
-  <div class="about-right r rd2">
-    <div class="sec-num">04 — О бренде</div>
-    <h2 class="sec-h">МЫ —<br><span class="out">ШТИЛЬ</span></h2>
-    <p class="about-body">Балтийский Штиль — бренд, рождённый у воды. Одежда и косметика для тех, кто ценит строгую красоту и натуральные материалы. Без шума, без лишнего.</p>
-    <div class="about-stats">
-      <div class="stat">
-        <div class="stat-n">500+</div>
-        <div class="stat-l">ПОЗИЦИЙ</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">12K</div>
-        <div class="stat-l">КЛИЕНТОВ</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">2019</div>
-        <div class="stat-l">ОСНОВАН</div>
-      </div>
-    </div>
-    <a class="btn btn-solid" href="#">ПОДРОБНЕЕ →</a>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <div class="cta-ascii">ШТИЛЬ</div>
-  <div class="sec-num r" style="justify-content:center;display:flex">05 — Рассылка</div>
-  <h2 class="r rd1">БУДЬ В <span class="out">КУРСЕ</span></h2>
-  <p class="cta-sub r rd2">Подпишись — получи скидку 10% на первый заказ.</p>
-  <div class="cta-form r rd3">
-    <input class="cta-input" type="email" placeholder="email@address.ru"/>
-    <button class="cta-btn">OK →</button>
-  </div>
-</section>
-
 <!-- FOOTER -->
-<footer>
-  <div class="foot-grid">
+<footer id="about">
+  <div class="foot-top">
     <div>
-      <div class="foot-logo">[Б.ШТИЛЬ]</div>
-      <p class="foot-desc">Одежда и косметика.<br>Северный минимализм.<br>Санкт-Петербург.</p>
+      <div class="foot-brand-name">Балтийский Штиль</div>
+      <p class="foot-desc">
+        Одежда и косметика.<br>
+        Северный минимализм.<br>
+        Санкт-Петербург.
+      </p>
       <div class="foot-soc">
-        <a class="soc" href="#">ВК</a>
-        <a class="soc" href="#">ТГ</a>
-        <a class="soc" href="#">ИГ</a>
+        <a class="fsoc" href="#">ТГ</a>
+        <a class="fsoc" href="#">ИГ</a>
+        <a class="fsoc" href="#">ВК</a>
       </div>
     </div>
     <div class="foot-col">
-      <h4>Каталог</h4>
+      <h4>О бренде</h4>
       <ul>
-        <li><a href="#">Верхняя одежда</a></li>
-        <li><a href="#">Базовый гардероб</a></li>
-        <li><a href="#">Косметика</a></li>
-        <li><a href="#">Новинки</a></li>
+        <li><a href="#">Наша история</a></li>
+        <li><a href="#">Коллекции</a></li>
+        <li><a href="#">Контакты</a></li>
+        <li><a href="#">Пресса</a></li>
       </ul>
     </div>
     <div class="foot-col">
       <h4>Покупателям</h4>
       <ul>
         <li><a href="#">Доставка и оплата</a></li>
-        <li><a href="#">Возврат</a></li>
+        <li><a href="#">Возврат и обмен</a></li>
         <li><a href="#">Размерная сетка</a></li>
-        <li><a href="#">Лояльность</a></li>
+        <li><a href="#">Программа лояльности</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -969,36 +854,52 @@ footer{
         <li><a href="#">info@baltshtil.ru</a></li>
         <li><a href="#">+7 (812) 000-00-00</a></li>
         <li><a href="#">Санкт-Петербург</a></li>
+        <li><a href="#">балтийскийштиль.рф</a></li>
       </ul>
     </div>
   </div>
-  <div class="foot-bot">
-    <div class="foot-copy">© 2025 БАЛТИЙСКИЙ ШТИЛЬ — ALL RIGHTS RESERVED</div>
+
+  <!-- GIANT WORDMARK -->
+  <div class="foot-wordmark">
+    <span class="foot-wordmark-text">БАЛТИЙСКИЙ ШТИЛЬ</span>
+  </div>
+
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2025 БАЛТИЙСКИЙ ШТИЛЬ</span>
     <div class="foot-legal">
-      <a href="#">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a>
-      <a href="#">ОФЕРТА</a>
+      <a href="#">Публичная оферта</a>
+      <a href="#">Политика конфиденциальности</a>
     </div>
   </div>
 </footer>
 
 <script>
-// cursor
-const cur=document.getElementById('cur');
-document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+// Nav: transparent dark over hero, then white
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const heroH = document.querySelector('.hero').offsetHeight;
+  if (window.scrollY > heroH - 80) {
+    nav.classList.remove('dark');
+  } else {
+    nav.classList.add('dark');
+  }
+});
 
-// sticky nav
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>50));
+// Size selector
+document.querySelectorAll('.pcard-sizes').forEach(row => {
+  row.querySelectorAll('.sz').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.sz').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+});
 
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.r').forEach(el=>io.observe(el));
-
-// filters
-document.querySelectorAll('.flt').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.flt').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');
-}));
+// Reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); }
+}), { threshold: .08 });
+document.querySelectorAll('.r').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
